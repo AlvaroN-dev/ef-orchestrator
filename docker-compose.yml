@@ -1,0 +1,11 @@
+# Build context is the workspace root so ef-shared-kafka is reachable.
+# Run from the workspace root or from here (compose resolves context: ..).
+services:
+  orchestrator:
+    build:
+      context: ..
+      dockerfile: ef-orchestrator/Dockerfile
+    image: ef-orchestrator:latest
+    env_file:
+      - .env
+    restart: unless-stopped
