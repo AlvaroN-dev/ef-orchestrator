@@ -13,7 +13,8 @@ WORKDIR /app
 COPY ef-shared-kafka/ ./ef-shared-kafka/
 COPY ef-orchestrator/ ./ef-orchestrator/
 RUN pip install --no-cache-dir ./ef-shared-kafka \
-    && pip install --no-cache-dir ./ef-orchestrator
+    && pip install --no-cache-dir ./ef-orchestrator \
+    && pip install --no-cache-dir psycopg2-binary
 
 RUN useradd --create-home app && chown -R app:app /app
 USER app
